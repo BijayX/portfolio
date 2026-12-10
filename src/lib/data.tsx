@@ -221,6 +221,18 @@ export const profesprojects = [
     },
   },
   {
+    image: '/projects/goalsfm.png',
+    title: 'Goals FM',
+    description:
+      'A financial-guidance app for elite young athletes. I built the Laravel REST APIs behind separate player and agent user types, role-based onboarding and member accounts.',
+    technologies: ['Laravel', 'REST API', 'Mobile App'],
+    links: {
+      preview: 'https://www.goalsfm.com.au/',
+      github: '#',
+      githubApi: 'https://api.github.com/',
+    },
+  },
+  {
     image: '/projects/hookedup.png',
     title: 'Hooked Up',
     description:
