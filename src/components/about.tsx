@@ -1,55 +1,38 @@
-'use client';
+import { Section } from '@/components/section';
+import { services, workProcess } from '@/lib/data';
 
-import { motion } from 'framer-motion';
+export const About = () => (
+  <Section id="about" title="About">
+    <div className="max-w-[66ch] space-y-4">
+      <p>
+        I&apos;m Bijay, a full-stack developer in Nepal. Most of my work is for
+        Australian businesses, and the parts I&apos;m trusted with are the ones
+        that handle money and have to be right: marketplace payouts,
+        subscriptions, refunds and in-app purchase receipts.
+      </p>
+      <p>
+        Outside client work I build my own products, FlowPilot and Urja, and
+        maintain two open-source payment SDKs. I write tested, readable code
+        that the next developer can pick up, and I keep clients and teams
+        informed in writing.
+      </p>
+    </div>
 
-import { SectionHeading } from '@/components/section-heading';
-import { Skills } from '@/components/skills';
-import { useSectionInView } from '@/hooks/use-section-in-view';
+    <h3 className="mt-10 font-semibold">What I can help with</h3>
+    <dl className="mt-3 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+      {services.map(({ title, description }) => (
+        <div key={title}>
+          <dt className="font-medium">{title}</dt>
+          <dd className="text-muted-foreground mt-1">{description}</dd>
+        </div>
+      ))}
+    </dl>
 
-export const About = () => {
-  const { ref } = useSectionInView('About');
-
-  return (
-    <motion.section
-      ref={ref}
-      id="about"
-      className="my-10 flex w-full scroll-mt-28 flex-col items-center"
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.175 }}
-    >
-      <SectionHeading heading="About Me" />
-      <div className="-mt-5 max-w-2xl text-center leading-7">
-        <p className="mb-4">
-          I'm Bijay, a full-stack developer from Nepal with 3+ years of building
-          and shipping production web and mobile apps, mostly for Australian
-          businesses. I've built a multi-vendor rental marketplace with hundreds
-          of rental partners, subscription apps on the App Store and Google
-          Play, and the backends behind social and community platforms.
-        </p>
-        <p className="mb-4">
-          My specialty is the hard, money-related parts: I&apos;ve integrated
-          10+ payment and financial systems in production, including Stripe
-          Connect payouts, subscriptions, in-app purchases, Plaid and Basiq.
-          I&apos;m comfortable owning a feature from the database schema to the
-          deployed UI, and I care about clean, maintainable code that the next
-          developer can pick up.
-        </p>
-        <p className="mb-4">
-          Outside my day job at Uno Technology, I build my own products:
-          FlowPilot, a multi-tenant automation SaaS with a visual flow builder,
-          a background task engine and 30+ integrations, and Urja, an EV
-          charging and booking platform for Nepal. I also maintain open-source
-          payment SDKs on npm and Packagist: nepal-pay (Khalti &amp; eSewa) and
-          iap-guard (Apple &amp; Google in-app purchase verification).
-        </p>
-        <p>
-          I&apos;m available for remote contract and freelance work. If you need
-          a dependable developer who communicates clearly and ships, let&apos;s
-          talk.
-        </p>
-      </div>
-      <Skills />
-    </motion.section>
-  );
-};
+    <h3 className="mt-10 font-semibold">How I work</h3>
+    <ul className="marker:text-muted-foreground mt-3 list-disc space-y-1.5 pl-5">
+      {workProcess.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  </Section>
+);

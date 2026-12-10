@@ -1,92 +1,36 @@
-'use client';
-
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-
-import { useActiveSection } from '@/components/active-section-provider';
-import { Button } from '@/components/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/dialog';
-import { Icons } from '@/components/icons';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { links } from '@/lib/data';
+import { navLinks } from '@/lib/data';
 
-export const Header = () => {
-  const [open, setOpen] = useState(false);
-  const { activeSection, setActiveSection, setTimeOfLastClick } =
-    useActiveSection();
-
-  return (
-    <motion.header
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className="sm:bg-secondary/80 sticky top-5 z-20 my-5 flex items-center gap-2 sm:top-10 sm:my-10 sm:rounded-full sm:px-2 sm:py-3 sm:backdrop-blur-sm"
+export const Header = () => (
+  <header className="border-b">
+    <a
+      href="#main"
+      className="bg-primary text-primary-foreground sr-only rounded-md px-3 py-2 focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
     >
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button variant="secondary" size="lg" className="sm:hidden">
-            Menu <Icons.chevronDown className="ml-2 size-4" />
-          </Button>
-        </DialogTrigger>
-        <DialogContent className="text-muted-foreground max-h-screen w-[90%] rounded">
-          <DialogHeader>
-            <DialogTitle className="text-md self-start font-medium">
-              Navigation
-            </DialogTitle>
-          </DialogHeader>
-          <nav>
-            <ul>
-              {links.map(({ name, hash }) => (
-                <li
-                  onClick={() => setOpen(false)}
-                  key={name}
-                  className="border-muted-foreground/10 py-3 text-sm [&:not(:last-child)]:border-b"
-                >
-                  <Link className="block" href={hash}>
-                    {name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </DialogContent>
-      </Dialog>
-      <ThemeToggle className="sm:hidden" />
-      <nav className="text-muted-foreground hidden text-sm sm:block">
-        <ul className="flex gap-5">
-          {links.map(({ name, hash }) => (
+      Skip to content
+    </a>
+    <div className="mx-auto flex max-w-[1040px] flex-wrap items-center gap-x-8 gap-y-1 px-6 py-3">
+      <a href="#top" className="mr-auto font-semibold">
+        Bijay Kumar Shrestha
+      </a>
+      <nav
+        aria-label="Sections"
+        className="order-last w-full sm:order-none sm:w-auto"
+      >
+        <ul className="text-muted-foreground -mx-2 flex flex-wrap text-[15px]">
+          {navLinks.map(({ name, hash }) => (
             <li key={name}>
-              <Link
+              <a
                 href={hash}
-                className="hover:text-foreground relative px-4 py-2 transition-colors"
-                onClick={() => {
-                  setActiveSection(name);
-                  setTimeOfLastClick(Date.now());
-                }}
+                className="hover:text-foreground block rounded-md px-2 py-1.5 transition-colors"
               >
                 {name}
-                {name === activeSection && (
-                  <motion.span
-                    className="bg-muted absolute inset-0 -z-10 rounded-full"
-                    layoutId="activeSection"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  ></motion.span>
-                )}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
       </nav>
-    </motion.header>
-  );
-};
+      <ThemeToggle />
+    </div>
+  </header>
+);

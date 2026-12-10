@@ -1,20 +1,30 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=block" rel="stylesheet">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-  body{background:#09090b;color:#fafafa;font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box;
-    background-image:radial-gradient(circle at 85% 15%,#27272a 0,transparent 45%)}
-  .pill{display:inline-flex;align-items:center;gap:12px;background:#18181b;border:1px solid #27272a;color:#d4d4d8;
-    border-radius:999px;padding:10px 22px;font-size:24px;width:max-content;margin-bottom:40px}
-  .dot{width:14px;height:14px;border-radius:50%;background:#22c55e}
-  h1{font-size:84px;line-height:1.05;margin:0 0 24px;letter-spacing:-2px;font-weight:800}
-  p{font-size:36px;color:#a1a1aa;margin:0;line-height:1.35;max-width:950px}
-  .url{position:absolute;bottom:56px;left:96px;font-size:28px;color:#71717a}
-</style></head>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    font-family: "IBM Plex Sans", sans-serif;
+    background: #F6F7F9; color: #141A24;
+    padding: 76px 88px; position: relative;
+  }
+  .name { font-size: 30px; font-weight: 500; color: #4F5968; margin: 0; }
+  h1 { font-size: 76px; line-height: 1.06; letter-spacing: -1.6px; font-weight: 600; margin: 22px 0 0; max-width: 900px; }
+  .foot { position: absolute; left: 88px; right: 88px; bottom: 64px; border-top: 2px solid #D9DEE5; padding-top: 26px;
+          display: flex; justify-content: space-between; align-items: baseline; font-size: 27px; color: #4F5968; }
+  .foot b { color: #003893; font-weight: 600; }
+</style>
+</head>
 <body>
-  <div class="pill"><span class="dot"></span>Available for freelance work</div>
-  <h1>Bijay Kumar Shrestha</h1>
-  <p>Laravel &amp; React developer · web apps, mobile backends &amp; payment integrations</p>
-  <div class="url">bijayastha.com.np</div>
-</body></html>
+  <p class="name">Bijay Kumar Shrestha, full-stack developer</p>
+  <h1>I build web and mobile products that take payments.</h1>
+  <div class="foot">
+    <span>Laravel, React and Next.js. Open to remote roles.</span>
+    <b>bijayastha.com.np</b>
+  </div>
+</body>
+</html>

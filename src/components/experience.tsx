@@ -1,58 +1,45 @@
-'use client';
+import { Section } from '@/components/section';
+import { experience } from '@/lib/data';
 
-import 'react-vertical-timeline-component/style.min.css';
+const DatedRows = ({
+  rows,
+}: {
+  rows: readonly { years: string; text: string }[];
+}) => (
+  <dl className="mt-3 grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-2 sm:grid-cols-[120px_minmax(0,1fr)]">
+    {rows.map((row) => (
+      <div key={row.text} className="contents">
+        <dt className="text-muted-foreground text-[15px] tabular-nums">
+          {row.years}
+        </dt>
+        <dd>{row.text}</dd>
+      </div>
+    ))}
+  </dl>
+);
 
-import React from 'react';
-import { useInView } from 'react-intersection-observer';
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from 'react-vertical-timeline-component';
+export const Experience = () => (
+  <Section id="experience" title="Experience">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <h3 className="text-lg font-semibold">
+        {experience.role}, {experience.company}
+      </h3>
+      <span className="text-muted-foreground text-sm tabular-nums">
+        {experience.years}
+      </span>
+    </div>
+    <p className="text-muted-foreground text-[15px]">{experience.location}</p>
+    <p className="mt-3">{experience.progression}</p>
+    <ul className="marker:text-muted-foreground mt-4 max-w-[70ch] list-disc space-y-2 pl-5">
+      {experience.points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
 
-import { Icons } from '@/components/icons';
-import { SectionHeading } from '@/components/section-heading';
-import { useSectionInView } from '@/hooks/use-section-in-view';
-import { experiencesData } from '@/lib/data';
+    <h3 className="mt-10 font-semibold">Before UNO</h3>
+    <DatedRows rows={experience.earlier} />
 
-export const Experience = () => {
-  const { ref, inView } = useInView({ triggerOnce: true });
-  const { ref: sectionRef } = useSectionInView('Experience');
-
-  return (
-    <section ref={sectionRef} id="experience" className="my-10 scroll-mt-28">
-      <SectionHeading
-        heading="My Experience"
-        content="Building software professionally since 2022."
-      />
-      <VerticalTimeline lineColor="hsl(var(--muted))">
-        {experiencesData.map(({ title, description, location, date }) => (
-          <VerticalTimelineElement
-            key={title}
-            visible={inView}
-            contentStyle={{
-              background: 'hsl(var(--secondary))',
-              boxShadow: 'none',
-              padding: '20px',
-            }}
-            contentArrowStyle={{ display: 'none' }}
-            date={date}
-            dateClassName="!font-medium text-muted-foreground"
-            icon={<Icons.briefcase />}
-            iconStyle={{
-              boxShadow: 'none',
-              border: '2px solid hsl(var(--foreground)',
-            }}
-          >
-            <h3 ref={ref} className="font-medium">
-              {title}
-            </h3>
-            <p className="!mt-0 !font-normal">{location}</p>
-            <p className="text-muted-foreground !mt-1 !font-normal">
-              {description}
-            </p>
-          </VerticalTimelineElement>
-        ))}
-      </VerticalTimeline>
-    </section>
-  );
-};
+    <h3 className="mt-8 font-semibold">Education</h3>
+    <DatedRows rows={experience.education} />
+  </Section>
+);

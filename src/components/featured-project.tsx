@@ -1,85 +1,39 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 
-import { Button } from '@/components/button';
-import { Icons } from '@/components/icons';
-import { SectionHeading } from '@/components/section-heading';
-import { useSectionInView } from '@/hooks/use-section-in-view';
+import { Section } from '@/components/section';
 import { featuredProject } from '@/lib/data';
 
 export const FeaturedProject = () => {
-  const { ref } = useSectionInView('Projects', 0.4);
-  const {
-    title,
-    tagline,
-    image,
-    description,
-    highlights,
-    technologies,
-    links,
-  } = featuredProject;
+  const { title, tagline, image, description, highlights, stack } =
+    featuredProject;
 
   return (
-    <section ref={ref} id="projects" className="my-10 w-full scroll-mt-28">
-      <SectionHeading
-        heading="Featured Project"
-        content="A full product I designed and engineered end-to-end."
+    <Section id="flowpilot" title="Own product">
+      <h3 className="text-2xl font-semibold tracking-[-0.01em]">{title}</h3>
+      <p className="text-muted-foreground">{tagline}</p>
+      <Image
+        src={image}
+        alt="FlowPilot home screen showing running automations and suggested tasks"
+        width={1440}
+        height={1080}
+        className="mt-6 w-full rounded-md border"
       />
-      <motion.div
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="bg-secondary overflow-hidden rounded"
-      >
-        <Image
-          src={image}
-          alt={`${title} dashboard`}
-          width={1440}
-          height={1080}
-          className="w-full border-b"
-          priority={false}
-        />
-        <div className="p-6">
-          <h3 className="text-2xl font-medium">{title}</h3>
-          <p className="text-muted-foreground mt-1 font-medium">{tagline}</p>
-          <p className="text-muted-foreground mt-4">{description}</p>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {highlights.map((item) => (
-              <li key={item} className="text-muted-foreground flex gap-2">
-                <Icons.check className="mt-0.5 size-5 shrink-0 text-green-500" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <div className="my-5 flex flex-wrap gap-2">
-            {technologies.map((tech) => (
-              <span
-                className="bg-muted rounded-full px-3 py-1 text-sm"
-                key={tech}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" asChild className="px-5">
-              <a
-                href={links.contact}
-                aria-label={`request a ${title} walkthrough`}
-              >
-                Request a walkthrough
-                <Icons.arrowRight className="ml-2 size-4" />
-              </a>
-            </Button>
-            <span className="text-muted-foreground text-sm">
-              Private repository. Code samples and a live demo are available on
-              request.
-            </span>
-          </div>
-        </div>
-      </motion.div>
-    </section>
+      <p className="mt-6 max-w-[68ch]">{description}</p>
+      <ul className="marker:text-muted-foreground mt-4 grid list-disc gap-x-10 gap-y-1.5 pl-5 sm:grid-cols-2">
+        {highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <p className="text-muted-foreground mt-5 text-sm">
+        Built with {stack.join(', ')}.
+      </p>
+      <p className="mt-5 text-[15px]">
+        The repository is private.{' '}
+        <a href="#contact" className="text-link font-medium">
+          Ask for a code walkthrough
+        </a>{' '}
+        and a live demo on a call.
+      </p>
+    </Section>
   );
 };

@@ -2,25 +2,24 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 import { sendEmail } from '@/actions/send-email';
 import { Button } from '@/components/button';
-import { Icons } from '@/components/icons';
-import { SectionHeading } from '@/components/section-heading';
-import { useSectionInView } from '@/hooks/use-section-in-view';
+import { Section } from '@/components/section';
 import { contactEmail } from '@/lib/data';
 import { formSchema, TFormSchema } from '@/lib/form-schema';
 import { cn } from '@/lib/utils';
 
+const fieldClass =
+  'mt-1.5 block w-full rounded-md border border-input bg-card px-3 py-2.5 text-[15px] placeholder:text-muted-foreground/80 focus-visible:border-ring';
+
 export const Contact = () => {
-  const { ref } = useSectionInView('Contact');
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<TFormSchema>({ resolver: zodResolver(formSchema) });
 
   const onSubmit = async (values: TFormSchema) => {
@@ -36,103 +35,70 @@ export const Contact = () => {
   };
 
   return (
-    <motion.section
-      ref={ref}
-      id="contact"
-      className="my-10 w-full scroll-mt-28"
-      initial={{
-        opacity: 0,
-      }}
-      whileInView={{
-        opacity: 1,
-      }}
-      transition={{
-        duration: 1,
-      }}
-      viewport={{
-        once: true,
-      }}
-    >
-      <SectionHeading
-        heading="Let's Work Together"
-        content={
-          <>
-            Have a project in mind? Tell me what you&apos;re building and
-            I&apos;ll reply within 24 hours. Email me at{' '}
-            <Button
-              variant="link"
-              className="text-muted-foreground p-0 font-medium"
-            >
-              <a
-                className="underline-offset-4 hover:underline"
-                href={`mailto:${contactEmail}`}
-              >
-                {contactEmail}
-              </a>
-            </Button>{' '}
-            or through this form.
-          </>
-        }
-      />
+    <Section id="contact" title="Contact">
+      <p className="max-w-[62ch]">
+        Hiring for a remote role, or need a Laravel and React developer for a
+        project? Send a message and I&apos;ll reply within 24 hours. You can
+        also email{' '}
+        <a href={`mailto:${contactEmail}`} className="text-link font-medium">
+          {contactEmail}
+        </a>
+        .
+      </p>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col items-center gap-5"
+        noValidate
+        className="mt-8 grid max-w-xl gap-5"
       >
-        <div className="w-full max-w-xl">
-          <label
-            htmlFor="email"
-            className={cn(
-              'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
-              errors.email?.message && 'text-destructive'
-            )}
-          >
-            Email
+        <div>
+          <label htmlFor="email" className="text-[15px] font-medium">
+            Your email
           </label>
           <input
             type="email"
             id="email"
-            placeholder="John@gmail.com"
+            autoComplete="email"
+            placeholder="you@company.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
             {...register('email')}
-            className={cn(
-              'border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring mt-2 flex h-10 w-full rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-              errors.email?.message && 'border-destructive'
-            )}
+            className={cn(fieldClass, errors.email && 'border-destructive')}
           />
           {errors.email?.message && (
-            <p className="text-destructive mt-1 text-sm">
-              {errors.email?.message}
+            <p id="email-error" className="text-destructive mt-1 text-sm">
+              {errors.email.message}
             </p>
           )}
         </div>
-        <div className="w-full max-w-xl">
-          <label
-            htmlFor="message"
-            className={cn(
-              'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
-              errors.message?.message && 'text-destructive'
-            )}
-          >
+        <div>
+          <label htmlFor="message" className="text-[15px] font-medium">
             Message
           </label>
           <textarea
             id="message"
-            placeholder="Hi Bijay, we're building... and need help with..."
+            rows={7}
+            placeholder="What are you building, and where do you need help?"
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? 'message-error' : undefined}
             {...register('message')}
             className={cn(
-              'border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring mt-2 flex h-60 w-full resize-none rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-              errors.message?.message && 'border-destructive'
+              fieldClass,
+              'resize-y',
+              errors.message && 'border-destructive'
             )}
-          ></textarea>
+          />
           {errors.message?.message && (
-            <p className="text-destructive mt-1 text-sm">
-              {errors.message?.message}
+            <p id="message-error" className="text-destructive mt-1 text-sm">
+              {errors.message.message}
             </p>
           )}
         </div>
-        <Button size="lg">
-          Submit <Icons.arrowRight className="ml-2 size-4" />
-        </Button>
+        <div>
+          <Button size="lg" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending…' : 'Send message'}
+          </Button>
+        </div>
       </form>
-    </motion.section>
+    </Section>
   );
 };

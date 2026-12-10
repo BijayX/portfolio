@@ -12,9 +12,9 @@ export const siteConfig = {
     npm: 'https://www.npmjs.com/~bijayx',
     packagist: 'https://packagist.org/packages/bijayx/',
   },
-  title: 'Bijay Kumar Shrestha | Laravel & React Developer',
+  title: 'Bijay Kumar Shrestha | Full-Stack Developer, Laravel & React',
   description:
-    'Freelance Laravel & React developer in Kathmandu, Nepal. I build web apps, mobile app backends, subscriptions and payment integrations, and have shipped production apps for Australian clients.',
+    'Full-stack developer (Laravel, React, Next.js) in Nepal. I build web and mobile products that take payments, with three years of production work for Australian clients. Open to remote roles and contract work.',
   keywords: [
     'Bijay Kumar Shrestha',
     'Bijay Shrestha',
