@@ -65,6 +65,30 @@ export const featuredProject = {
 
 export const projectsData = [
   {
+    image: '/projects/wallet.svg',
+    title: 'nepal-pay — Khalti & eSewa SDKs (Open Source)',
+    description:
+      "One unified initiate / verify / lookup API over Nepal's two main payment wallets, published for Node (npm @bijayx/nepal-pay) and Laravel (Packagist). Shared spec and test fixtures across both languages, zero runtime dependencies.",
+    technologies: ['TypeScript', 'Laravel', 'PHP', 'Vitest', 'PHPStan', 'npm'],
+    links: {
+      preview: 'https://www.npmjs.com/package/@bijayx/nepal-pay',
+      github: 'https://github.com/BijayX/nepal-pay-node',
+      githubApi: 'https://api.github.com/repos/BijayX/nepal-pay-node',
+    },
+  },
+  {
+    image: '/projects/shield-check.svg',
+    title: 'iap-guard — In-App Purchase Verification (Open Source)',
+    description:
+      'Server-side Apple and Google receipt verification with purchase-ownership rules for multi-device and multi-account cases, store webhooks and entitlements. Published for Node (npm) and Laravel (Packagist).',
+    technologies: ['TypeScript', 'Laravel', 'PHP', 'App Store', 'Google Play'],
+    links: {
+      preview: 'https://www.npmjs.com/package/@bijayx/iap-guard',
+      github: 'https://github.com/BijayX/iap-guard-node',
+      githubApi: 'https://api.github.com/repos/BijayX/iap-guard-node',
+    },
+  },
+  {
     image: '/projects/urja.svg',
     title: 'Urja — EV Charging & Booking for Nepal',
     description:
@@ -147,7 +171,7 @@ export const profesprojects = [
     image: '/projects/rentsy.png',
     title: 'Rentsy',
     description:
-      'A multi-vendor rental marketplace with 4,500+ items and 400+ rental partners. I built the frontend and backend: location-based search, date-based booking, checkout and automated vendor payouts via Stripe Connect.',
+      'A multi-vendor rental marketplace with thousands of listings from hundreds of rental partners. I built the frontend and backend: location-based search, a multi-store cart, date-based booking, the Rentsy Dollars wallet and automated vendor payouts via Stripe Connect.',
     technologies: ['Laravel', 'React', 'MySQL', 'Stripe Connect', 'AWS S3'],
     links: {
       preview: 'https://rentsy.com.au/',
@@ -171,8 +195,8 @@ export const profesprojects = [
     image: '/projects/goodsam.png',
     title: 'Good Sam',
     description:
-      'A community kindness app that connects people in need with nearby helpers. Built the admin panel and backend APIs for users, subscriptions, and notifications.',
-    technologies: ['Laravel', 'PHP', 'REST API', 'MySQL'],
+      "An anonymous alert app: owners put QR stickers on cars, boats and property, anyone can scan and report an issue, and the owner gets a real-time alert without either side's contact details being shared. As sole developer I built the backend, per-asset subscriptions, escalation and referrals.",
+    technologies: ['Laravel', 'MySQL', 'Firebase', 'AWS', 'REST API'],
     links: {
       preview: 'https://goodsamact.com/',
       github: '#',
@@ -183,7 +207,7 @@ export const profesprojects = [
     image: '/projects/becomesecure.png',
     title: 'Become Secure',
     description:
-      'An attachment-theory app for iOS and Android. I led the backend and mobile refactor, shipped 20+ releases, and integrated In-App Purchases for weekly, monthly, yearly and lifetime plans.',
+      'An attachment-theory app for iOS and Android. I led the backend and mobile refactor across regular store releases and integrated In-App Purchases for weekly, monthly, yearly and lifetime plans.',
     technologies: [
       'Laravel API',
       'React Native',
@@ -263,7 +287,7 @@ export const experiencesData = [
     title: 'Full Stack Developer — Uno Technology',
     location: 'Kathmandu, Nepal · Clients in Australia & Nepal',
     description:
-      'Own end-to-end delivery of web and mobile platforms (Laravel/Node back ends, React/Next.js front ends) for apps with thousands of active users. Integrated 10+ payment systems including Stripe Connect, In-App Purchases, Plaid and Basiq; built real-time chat, push notifications and video calling; led refactoring and shipped 20+ app releases; deployed and maintained production apps on AWS.',
+      'Own end-to-end delivery of web and mobile platforms (Laravel/Node back ends, React/Next.js front ends) across four live client platforms. Integrated 10+ payment systems including Stripe Connect, In-App Purchases, Plaid and Basiq; built real-time chat, push notifications and video calling; write feature and unit tests with PHPUnit and Pest; deploy and support production servers on AWS. Promoted from intern to full-stack developer.',
     date: 'Oct 2023 - Present',
   },
 ] as const;

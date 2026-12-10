@@ -23,9 +23,9 @@ export const About = () => {
         <p className="mb-4">
           I'm Bijay, a full-stack developer from Nepal with 3+ years of building
           and shipping production web and mobile apps, mostly for Australian
-          businesses. I've built a multi-vendor rental marketplace with 400+
-          partners, subscription apps on the App Store and Google Play, and the
-          backends behind social and community platforms.
+          businesses. I've built a multi-vendor rental marketplace with hundreds
+          of rental partners, subscription apps on the App Store and Google
+          Play, and the backends behind social and community platforms.
         </p>
         <p className="mb-4">
           My specialty is the hard, money-related parts: I&apos;ve integrated
@@ -39,7 +39,9 @@ export const About = () => {
           Outside my day job at Uno Technology, I build my own products:
           FlowPilot, a multi-tenant automation SaaS with a visual flow builder,
           a background task engine and 30+ integrations, and Urja, an EV
-          charging and booking platform for Nepal.
+          charging and booking platform for Nepal. I also maintain open-source
+          payment SDKs on npm and Packagist: nepal-pay (Khalti &amp; eSewa) and
+          iap-guard (Apple &amp; Google in-app purchase verification).
         </p>
         <p>
           I&apos;m available for remote contract and freelance work. If you need

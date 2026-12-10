@@ -63,7 +63,9 @@ export const Project = ({ project, index, starsCount }: TProps) => {
               aria-label={`live demo of ${title}`}
             >
               <Icons.preview className="mr-2 size-5" />
-              Live demo
+              {links.preview.includes('npmjs.com')
+                ? 'View on npm'
+                : 'Live demo'}
             </a>
           </Button>
         )}
