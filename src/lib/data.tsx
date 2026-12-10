@@ -152,19 +152,6 @@ export const projectsData = [
       githubApi: 'https://api.github.com/repos/BijayX/DigitalFoodsFrontend',
     },
   },
-  {
-    image: '/projects/T.svg',
-    title: 'TaskTrack Pro — Client & Task Management',
-    description:
-      'A Laravel-based management system that streamlines task tracking and client workflows for teams and individuals.',
-    technologies: ['Laravel', 'PHP', 'JavaScript', 'MySQL'],
-    links: {
-      preview: '#',
-      github: 'https://github.com/BijayX/client-management-system-development',
-      githubApi:
-        'https://api.github.com/repos/BijayX/client-management-system-development',
-    },
-  },
 ] as const;
 
 export const profesprojects = [
