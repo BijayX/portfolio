@@ -125,7 +125,8 @@ export const projectsData = [
       'Clerk',
     ],
     links: {
-      preview: 'https://fin-smarts.vercel.app/',
+      // Live demo hidden 2026-12-10: Vercel app crashes (old Clerk v4 middleware)
+      preview: '#',
       github: 'https://github.com/BijayX/FinSmarts',
       githubApi: 'https://api.github.com/repos/BijayX/FinSmarts',
     },
