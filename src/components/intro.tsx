@@ -1,74 +1,98 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+
 import { Button } from '@/components/button';
 import { Icons } from '@/components/icons';
-import { paymentSystems, profileLinks } from '@/lib/data';
+import { useSectionInView } from '@/hooks/use-section-in-view';
 
-export const Intro = () => (
-  <section id="top" className="scroll-mt-6 py-14 sm:pt-20 lg:pb-16">
-    <h1>
-      <span className="text-muted-foreground block text-base font-medium">
-        Bijay Kumar Shrestha, full-stack developer
-      </span>
-      <span className="mt-4 block max-w-[19ch] text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.022em] sm:text-[3.25rem] lg:text-[3.75rem]">
-        I build web and mobile products that take payments.
-      </span>
-    </h1>
-    <p className="text-muted-foreground mt-6 max-w-[62ch] text-lg leading-8">
-      Three years of production Laravel and React/Next.js work for Australian
-      clients at UNO Technology: a rental marketplace, subscription apps on the
-      App Store and Google Play, and the backends behind community platforms. I
-      take features from database schema to deployed UI, test them, and support
-      them in production.
-    </p>
+export const Intro = () => {
+  const { ref } = useSectionInView('Home');
 
-    <div className="mt-8 flex flex-wrap items-center gap-3">
-      <Button size="lg" asChild>
-        <a href="#contact">Get in touch</a>
-      </Button>
-      <Button size="lg" variant="outline" asChild>
-        <a href={profileLinks.cv} download>
-          <Icons.download className="mr-2 size-4" />
-          Download CV
-        </a>
-      </Button>
-      <a
-        href={profileLinks.github}
-        className="text-muted-foreground hover:text-foreground inline-flex h-11 items-center gap-2 px-2 text-[15px] font-medium"
+  return (
+    <section
+      ref={ref}
+      id="home"
+      className="my-10 flex scroll-mt-96 flex-col items-center gap-4 text-center sm:mt-20"
+    >
+      <motion.a
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{
+          type: 'tween',
+          duration: 0.2,
+        }}
+        href="#contact"
+        className="bg-muted flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium"
       >
-        <Icons.github className="size-[18px]" />
-        GitHub
-      </a>
-      <a
-        href={profileLinks.linkedin}
-        className="text-muted-foreground hover:text-foreground inline-flex h-11 items-center gap-2 px-2 text-[15px] font-medium"
+        <span className="relative flex size-2">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-400 opacity-75" />
+          <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+        </span>
+        Available for work &amp; freelance projects
+      </motion.a>
+      <motion.h1
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-3xl font-bold leading-tight tracking-tighter sm:text-4xl"
       >
-        <Icons.linkedin className="size-[18px]" />
-        LinkedIn
-      </a>
-    </div>
-
-    <p className="text-muted-foreground mt-6 flex items-start gap-2.5 text-[15px]">
-      <span
-        aria-hidden="true"
-        className="mt-[7px] size-2 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
-      />
-      Open to remote full-time roles and contract work. Based in Bhaktapur,
-      Nepal (UTC+5:45), with overlap for Australian and European hours.
-    </p>
-
-    <div className="mt-14">
-      <h2 className="text-[15px] font-semibold">
-        Payment systems I have integrated in production
-      </h2>
-      <ul className="bg-border mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-md border md:grid-cols-5">
-        {paymentSystems.map(({ name, kind }) => (
-          <li key={name} className="bg-card px-4 py-3.5">
-            <span className="block font-medium leading-6">{name}</span>
-            <span className="text-muted-foreground block text-sm leading-5">
-              {kind}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
+        <span className="text-muted-foreground mb-2 block text-base font-medium tracking-normal sm:text-lg">
+          Bijay Kumar Shrestha
+        </span>
+        Laravel &amp; React developer building web apps and mobile backends for
+        growing businesses.
+      </motion.h1>
+      <motion.p
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          delay: 0.1,
+        }}
+        className="text-muted-foreground max-w-lg"
+      >
+        Hi, I&apos;m Bijay Kumar Shrestha, a full-stack developer in Nepal. For
+        3+ years I&apos;ve shipped production apps for Australian businesses
+        (marketplaces, subscription apps and iOS/Android backends) and
+        integrated 10+ payment systems, from Stripe Connect to in-app purchases.
+      </motion.p>
+      <motion.div
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          delay: 0.1,
+        }}
+        className="flex flex-row gap-2"
+      >
+        <Button asChild size="lg">
+          <Link href="#contact">
+            Start a project <Icons.arrowRight className="ml-2 size-4" />
+          </Link>
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
+          className="hidden sm:flex"
+          asChild
+        >
+          <a href="/Bijay_shrestha_Resume.pdf" download>
+            Download CV <Icons.download className="ml-2 size-4" />
+          </a>
+        </Button>
+        <Button variant="secondary" size="icon" asChild>
+          <a
+            href="https://www.linkedin.com/in/bijay-shrestha-b26477245"
+            aria-label="Linkedin"
+          >
+            <Icons.linkedin className="size-6" />
+          </a>
+        </Button>
+        <Button variant="secondary" size="icon" asChild>
+          <a href="https://github.com/BijayX" aria-label="Github">
+            <Icons.github className="size-6" />
+          </a>
+        </Button>
+      </motion.div>
+    </section>
+  );
+};

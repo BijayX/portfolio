@@ -1,8 +1,7 @@
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
-const fontSans = IBM_Plex_Sans({
+const fontSans = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
 });
 

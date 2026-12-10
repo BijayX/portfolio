@@ -26,7 +26,7 @@ export const sendEmail = async ({ email, message }: TFormSchema) => {
     }
 
     return {
-      data: "Message sent. I'll reply within 24 hours.",
+      data: 'Email sent successfully!',
     };
   } catch {
     return {

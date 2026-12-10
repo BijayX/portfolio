@@ -2,21 +2,22 @@
 
 import { useTheme } from 'next-themes';
 
-import { Button } from '@/components/button';
+import { Button, ButtonProps } from '@/components/button';
 import { Icons } from '@/components/icons';
 
-export const ThemeToggle = () => {
-  const { resolvedTheme, setTheme } = useTheme();
+export const ThemeToggle = ({ className }: ButtonProps) => {
+  const { theme, setTheme } = useTheme();
 
   return (
     <Button
-      variant="ghost"
+      className={className}
+      variant="secondary"
       size="icon"
-      aria-label="Switch between light and dark theme"
-      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+      aria-label="theme toggle"
+      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
     >
-      <Icons.sun className="size-[18px] dark:hidden" />
-      <Icons.moon className="hidden size-[18px] dark:block" />
+      <Icons.sun className="size-5 dark:hidden" />
+      <Icons.moon className="hidden size-5 dark:block" />
     </Button>
   );
 };

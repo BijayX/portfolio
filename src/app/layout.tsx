@@ -3,6 +3,7 @@ import '@/styles/globals.css';
 import { PropsWithChildren } from 'react';
 import type { Metadata } from 'next';
 
+import { ActiveSectionProvider } from '@/components/active-section-provider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/toaster';
 import { fonts } from '@/lib/fonts';
@@ -131,8 +132,10 @@ const RootLayout = ({ children }: PropsWithChildren) => {
           }}
         />
         <ThemeProvider attribute="class">
-          {children}
-          <Toaster position="bottom-left" />
+          <ActiveSectionProvider>
+            {children}
+            <Toaster position="bottom-left" />
+          </ActiveSectionProvider>
         </ThemeProvider>
       </body>
     </html>
