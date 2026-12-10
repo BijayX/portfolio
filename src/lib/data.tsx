@@ -157,7 +157,7 @@ export const projectsData = [
     title: 'TaskTrack Pro — Client & Task Management',
     description:
       'A Laravel-based management system that streamlines task tracking and client workflows for teams and individuals.',
-    technologies: ['Laravel', 'Bootstrap', 'JavaScript', 'HTML', 'PHP', 'CSS'],
+    technologies: ['Laravel', 'PHP', 'JavaScript', 'MySQL'],
     links: {
       preview: '#',
       github: 'https://github.com/BijayX/client-management-system-development',
@@ -286,40 +286,30 @@ export const experiencesData = [
     title: 'Freelance Web & UI Designer',
     location: 'Remote',
     description:
-      'Designed user interfaces and brand assets in Figma for small business clients, translating requirements into clean, modern designs and building a foundation in user-centered thinking.',
+      'Designed user interfaces and brand assets in Figma for small business clients, translating requirements into clean, modern designs.',
     date: '2022',
   },
   {
-    title: 'Software Developer Intern — Uno Technology',
-    location: 'Kathmandu, Nepal',
+    title: 'Full-Stack Developer — Uno Technology',
+    location: 'Kathmandu, Nepal · Clients in Australia',
     description:
-      'Collaborated with cross-functional teams to build web applications that improved internal workflows. Designed and implemented RESTful APIs for system interoperability and mobile app support, participated in code reviews, and delivered features on schedule in an agile environment.',
-    date: '2023',
-  },
-  {
-    title: 'Full Stack Developer — Uno Technology',
-    location: 'Kathmandu, Nepal · Clients in Australia & Nepal',
-    description:
-      'Own end-to-end delivery of web and mobile platforms (Laravel/Node back ends, React/Next.js front ends) across four live client platforms. Integrated 10+ payment systems including Stripe Connect, In-App Purchases, Plaid and Basiq; built real-time chat, push notifications and video calling; write feature and unit tests with PHPUnit and Pest; deploy and support production servers on AWS. Promoted from intern to full-stack developer.',
-    date: 'Oct 2023 - Present',
+      'Joined as an intern in 2023 and was promoted to junior developer, then full-stack developer. I own end-to-end delivery of web and mobile platforms (Laravel/Node back ends, React/Next.js front ends) across four live client platforms. Integrated 10+ payment systems including Stripe Connect, in-app purchases, Plaid and Basiq; built real-time chat, push notifications and video calling; write feature and unit tests with PHPUnit and Pest; deploy and support production servers on AWS.',
+    date: '2023 - Present',
   },
 ] as const;
 
 export const skillsData = [
-  { icon: <Icons.html className="size-12" /> },
-  { icon: <Icons.css className="size-12" /> },
-  { icon: <Icons.tailwind className="size-12" /> },
-  { icon: <Icons.bootstrap className="size-12" /> },
-  { icon: <Icons.javascript className="size-12" /> },
-  { icon: <Icons.typescript className="size-12" /> },
-  { icon: <Icons.react className="size-12" /> },
-  { icon: <Icons.redux className="size-12" /> },
-  { icon: <Icons.nextjs className="size-12" /> },
   { icon: <Icons.laravel className="size-12" /> },
   { icon: <Icons.php className="size-12" /> },
   { icon: <Icons.nodejs className="size-12" /> },
   { icon: <Icons.expressjs className="size-12" /> },
-  { icon: <Icons.git className="size-12" /> },
-  { icon: <Icons.github className="size-12" /> },
-  { icon: <Icons.githubActions className="size-12" /> },
+  { icon: <Icons.react className="size-12" /> },
+  { icon: <Icons.nextjs className="size-12" /> },
+  { icon: <Icons.typescript className="size-12" /> },
+  { icon: <Icons.tailwind className="size-12" /> },
+  { icon: <Icons.stripe className="size-12" /> },
+  { icon: <Icons.mysql className="size-12" /> },
+  { icon: <Icons.postgresql className="size-12" /> },
+  { icon: <Icons.docker className="size-12" /> },
+  { icon: <Icons.aws className="size-12" /> },
 ] as const;
